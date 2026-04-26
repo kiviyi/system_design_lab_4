@@ -1,0 +1,4 @@
+server-port: 8080
+logger-level: info
+mongo-dsn: mongodb://localhost:27017/fitness_tracker
+

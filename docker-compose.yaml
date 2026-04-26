@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: fitness-tracker-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: fitness_tracker
+    volumes:
+      - mongo_data:/data/db
+      - ./validation.js:/docker-entrypoint-initdb.d/01_validation.js:ro
+      - ./data.js:/docker-entrypoint-initdb.d/02_data.js:ro
+    restart: unless-stopped
+
+  fitness-tracker-api:
+    build: .
+    container_name: fitness-tracker-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
